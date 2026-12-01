@@ -7,10 +7,10 @@ var BR = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbz141S5kd1EB4TkI7P4qvKiPAe9HOtjvEEaZGB6x2QLbV8DkBKsr475rgEBuXXHPBz-HQ/exec",
   WA: "12016799969",
   EMAIL: "info@mindfulbymonica.com",
-  PRECIOS: { mujeres:{entrada:25, combo:35}, parejas:{entrada:50, combo:65} },
+  PRECIOS: { mujeres:{entrada:25, combo:35} },
   // Enlaces de pago de Stripe (uno por opción). Al pegarlos, el botón "Pagar con tarjeta" queda conectado.
-  STRIPE: { mujeres_entrada:"https://book.stripe.com/00w3cwe7n4O85VCd0OenS0u", mujeres_combo:"https://book.stripe.com/fZu3cw8N31BW5VCbWKenS0v", parejas_entrada:"https://book.stripe.com/5kQ6oI8N3dkEabS6CqenS0y", parejas_combo:"https://book.stripe.com/cNi7sM0gxa8sck00e2enS0A" },
-  NOMBRE: { mujeres:"Edición Mujeres · viernes 11 de diciembre, 6:30 PM", parejas:"Edición Parejas · sábado 12 de diciembre, 9:00 AM" }
+  STRIPE: { mujeres_entrada:"https://book.stripe.com/00w3cwe7n4O85VCd0OenS0u", mujeres_combo:"https://book.stripe.com/fZu3cw8N31BW5VCbWKenS0v" },
+  NOMBRE: { mujeres:"Edición Mujeres · viernes 11 de diciembre, 6:30 PM" }
 };
 
 {
@@ -73,7 +73,8 @@ var BR = {
   // ===== vistas: #inicio · #mujeres · #parejas · #guia (y cualquier sección dentro de ellas)
   const views=$$('.view'), navs=$$('.topbar nav[data-for]'), cta=$('#topCta');
   function route(){
-    const h=decodeURIComponent(location.hash.slice(1))||'inicio';
+    let h=decodeURIComponent(location.hash.slice(1))||'inicio';
+    if(h==='parejas'||h.startsWith('p-')) h='mujeres'; // la Edición Parejas (12 dic) se canceló
     let v=views.find(x=>x.dataset.view===h), target=null;
     if(!v){ target=document.getElementById(h); v=target? target.closest('.view') : null; }
     if(!v) v=views[0];

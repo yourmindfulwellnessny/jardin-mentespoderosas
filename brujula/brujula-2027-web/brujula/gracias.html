@@ -38,7 +38,6 @@ body{background:var(--plum);min-height:100vh;display:flex;align-items:center;jus
 <script src="brujula.js?v=2"></script>
 <script>
 { const q=new URLSearchParams(location.search), ed=q.get('ed'), sid=q.get('session_id')||'';
-  if(ed==='parejas'){ document.getElementById('ph').src='pareja-hero.jpg'; document.getElementById('ed').textContent='Brújula 2027 · Edición Parejas'; }
   else if(ed==='mujeres'){ document.getElementById('ed').textContent='Brújula 2027 · Edición Mujeres'; }
   // Registra el regreso desde Stripe en la hoja de control (los datos completos quedan en Stripe).
   if(sid && BR.send) BR.send({formulario:'brujula-2027',programa:'Brújula 2027 · '+(ed==='parejas'?'Parejas':'Mujeres'),estado:'pagó con tarjeta (Stripe)',metodo_pago:'Tarjeta (Stripe)',lead_id:sid,referencia:q.get('ref')||'',pagina:'gracias'});
