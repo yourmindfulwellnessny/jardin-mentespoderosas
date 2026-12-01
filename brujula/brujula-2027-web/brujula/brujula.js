@@ -10,7 +10,7 @@ var BR = {
   PRECIOS: { mujeres:{entrada:25, combo:35} },
   // Enlaces de pago de Stripe (uno por opción). Al pegarlos, el botón "Pagar con tarjeta" queda conectado.
   STRIPE: { mujeres_entrada:"https://book.stripe.com/00w3cwe7n4O85VCd0OenS0u", mujeres_combo:"https://book.stripe.com/fZu3cw8N31BW5VCbWKenS0v" },
-  NOMBRE: { mujeres:"Edición Mujeres · viernes 11 de diciembre, 6:30 PM" }
+  NOMBRE: { mujeres:"Planear mi 2027 con Propósito · viernes 11 de diciembre, 6:30 PM" }
 };
 
 {
@@ -82,7 +82,7 @@ var BR = {
     navs.forEach(n=>n.hidden= n.dataset.for!==v.dataset.view);
     const ed=v.dataset.ed;
     if(cta){ cta.hidden= v.dataset.view==='guia'; cta.href= ed? '#'+ed[0]+'-inscripcion' : '#mujeres'; cta.textContent= ed==='parejas'?'Inscribirnos':'Inscribirme'; }
-    document.title='Brújula 2027'+(ed? ' · Edición '+(ed==='mujeres'?'Mujeres':'Parejas') : v.dataset.view==='guia'?' · Guía':'')+' · Mindful Wellness';
+    document.title='Brújula 2027'+(ed? (ed==='mujeres'?' · Planear mi 2027 con Propósito':' · Edición Parejas') : v.dataset.view==='guia'?' · Guía':'')+' · Mindful Wellness';
     $$('.reveal',v).forEach(el=> io? io.observe(el) : el.classList.add('in'));
     if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30); else window.scrollTo({top:0,left:0,behavior:'instant'});
   }
@@ -92,13 +92,14 @@ var BR = {
   function initPay(v){
     const ed=v.dataset.ed, P=ed[0]+'-', q=id=>document.getElementById(P+id);
     const ref='BR-'+(ed==='mujeres'?'M':'P')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-    const opt=()=>{ const x=$('input[name=opcion]:checked',v); return x?x.value:'entrada'; };
+    const opt=()=>{ const x=$('input[name=opcion]:checked',v); return x?x.value:'combo'; };
     const total=()=>BR.PRECIOS[ed][opt()];
     const card=q('payCard'), zbtn=q('payZelle'), zbox=q('zbox'), zinfo=q('zinfo');
     const amts=()=>$$('.amt',v).forEach(a=>a.textContent='$'+total());
     function refresh(){
       const st=BR.STRIPE[ed+'_'+opt()]; amts();
-      if(st){ const u=new URL(st); u.searchParams.set('client_reference_id',ref); card.href=u.toString(); card.removeAttribute('aria-disabled'); card.querySelector('small').textContent='Datos y pago en un solo paso · Stripe'; }
+      const pl=q('payLink'); if(pl){ pl.hidden=!st; if(st){ pl.textContent=st.replace('https://',''); } }
+      if(st){ const u=new URL(st); u.searchParams.set('client_reference_id',ref); card.href=u.toString(); if(pl) pl.href=u.toString(); card.removeAttribute('aria-disabled'); card.querySelector('small').textContent='Datos y pago en un solo paso · Stripe'; }
       else { card.removeAttribute('href'); card.setAttribute('aria-disabled','true'); card.querySelector('small').textContent='Disponible muy pronto · usa Zelle'; }
     }
     $$('input[name=opcion]',v).forEach(r=>r.addEventListener('change',()=>{ refresh(); if(!zinfo.hidden) fillZelle(); }));
